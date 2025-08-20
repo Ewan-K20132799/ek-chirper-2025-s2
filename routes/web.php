@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\ChirpController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StaticPageController;
@@ -32,5 +33,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 });
+
+
+
+// Create a new route
+// Route will only allow Get and Create HTTP methods
+// All methods: Get post put patch delete http
+// Get --> index, show, edit (pages)
+// Post --> create (inserts a new record
+// Put/Patch --> update (does changes)
+// Delete --> destroy (deletes the record)
+Route::resource('chirps', ChirpController::class)
+    ->only(['index', 'store'])
+    ->middleware(['auth', ]);
+
 
 require __DIR__.'/auth.php';
